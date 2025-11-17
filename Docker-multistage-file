@@ -1,0 +1,10 @@
+# Stage 1: Build Stage
+FROM maven:3.9.0-openjdk-17 as builder
+WORKDIR /app
+COPY . .
+RUN mvn clean package -DskipTests
+
+# Stage 2: Runtime Stage
+FROM openjdk:17
+COPY --from=builder /app/target/myapp.jar /app/myapp.jar
+CMD ["java", "-jar", "/app/myapp.jar"]
